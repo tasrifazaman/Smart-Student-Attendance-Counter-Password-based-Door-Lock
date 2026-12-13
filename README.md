@@ -1,52 +1,64 @@
 Smart Student Attendance Counter and Password-Based Door Lock System
 
-An Arduino-based smart classroom attendance and access control system developed as a Digital Logic Design (DLD) academic project at Bangladesh University of Business and Technology (BUBT).
-
-The project combines password-based authentication, IR sensor-based entry and exit detection, automatic attendance counting, and a seven-segment display.
-
-Project Demonstration
-
 <p align="center">
-  <img src="images/project-setup-2.jpg" alt="Project Setup" width="48%">
-  <img src="images/project-setup-1.jpg" alt="Project Working Setup" width="48%">
-</p>Project Overview
+  <b>An Arduino-Based Smart Classroom Attendance and Access Control System</b>
+  <br>
+  Digital Logic Design (DLD) Project | BUBT
+</p><p align="center">
+  <img src="images/project-setup-1.jpg" width="47%" alt="Project Setup">
+  <img src="images/project-setup-2.jpg" width="47%" alt="Project Demonstration">
+</p><p align="center">
+  <img src="https://img.shields.io/badge/Platform-Arduino%20Uno-blue">
+  <img src="https://img.shields.io/badge/Language-C%2B%2B-orange">
+  <img src="https://img.shields.io/badge/Domain-Digital%20Logic%20Design-green">
+  <img src="https://img.shields.io/badge/Project-Academic-purple">
+</p>📌 About the Project
 
-The Smart Student Attendance Counter and Password-Based Door Lock System is designed to provide a simple and automated solution for classroom access control and attendance monitoring.
+The Smart Student Attendance Counter and Password-Based Door Lock System is an Arduino-based academic project developed to demonstrate an automated classroom access control and attendance monitoring system.
 
-Students must enter a predefined password through a 4×4 keypad before receiving entry authorization. The Arduino Uno verifies the password and indicates the result using green and red LEDs.
+The system combines keypad-based password authentication, IR sensor-based student movement detection, automatic attendance counting, and a seven-segment display.
 
-Two active-LOW IR sensors detect student entry and exit movements. The Arduino processes these signals and updates the attendance count within a range of 0 to 4.
+Using an Arduino Uno as the main controller, the project provides a simple and cost-effective approach to classroom entry authorization and attendance monitoring.
 
-The attendance value is converted into BCD format and sent to an SN74LS47 decoder, which controls a common-anode seven-segment display.
+✨ Key Features
 
-Features
+- 🔐 Password-based access authentication using a 4×4 keypad.
+- 🟢 Green LED indication for successful authorization.
+- 🔴 Red LED indication for incorrect password attempts.
+- 📡 Two IR sensors for entry and exit detection.
+- 🔢 Automatic attendance counting (0–4).
+- 🔌 BCD output using SN74LS47 decoder.
+- 💡 Common-anode seven-segment display.
+- 💻 Arduino Serial Monitor for attendance updates.
 
-- Password-based classroom access control.
-- 4×4 matrix keypad for password input.
-- Green LED indication for authorized access.
-- Red LED indication for unauthorized access.
-- Two IR sensors for entry and exit detection.
-- Automatic attendance counting.
-- Attendance limit from 0 to 4 students.
-- SN74LS47 BCD-to-seven-segment decoder.
-- Common-anode seven-segment display.
-- Arduino Serial Monitor for system status.
+🛠️ Hardware Components
 
-Hardware Components
-
-Component| Purpose
-Arduino Uno| Main controller
-4×4 Keypad| Password input
+Component| Description
+Arduino Uno| Main processing unit
+4×4 Matrix Keypad| Password input
 IR Sensors (2)| Entry and exit detection
-Green LED| Access granted indication
-Red LED| Access denied indication
+Green LED| Access granted indicator
+Red LED| Access denied indicator
 SN74LS47 IC| BCD-to-seven-segment decoder
-Common-Anode 7-Segment Display| Attendance display
-Breadboard| Circuit connections
-Jumper Wires| Hardware connections
-USB Cable| Power and programming
+Seven-Segment Display| Attendance visualization
+Breadboard| Circuit implementation
+Jumper Wires| Component connections
 
-Pin Configuration
+⚙️ Working Principle
+
+The system operates through the following sequence:
+
+1. The system initializes with an attendance count of zero.
+2. A student enters the predefined password through the keypad.
+3. The Arduino Uno verifies the entered password.
+4. Correct authentication activates the green LED, while an incorrect password activates the red LED.
+5. After authorization, the IR sensors detect student movement.
+6. The Arduino processes entry and exit signals and updates the attendance count.
+7. The attendance value is converted into BCD format.
+8. The SN74LS47 decoder processes the BCD input.
+9. The seven-segment display presents the attendance value.
+
+🔗 Hardware Pin Configuration
 
 Keypad Connections
 
@@ -60,19 +72,15 @@ Column 2| D7
 Column 3| D8
 Column 4| D9
 
-IR Sensor Connections
-
-Sensor Connection| Arduino Pin
-Entry Sensor OUT| D12
-Exit Sensor OUT| A0
-VCC| 5V
-GND| GND
-
-LED Connections
+IR Sensor and LED Connections
 
 Component| Arduino Pin
+Entry IR Sensor| D12
+Exit IR Sensor| A0
 Green LED| D10
 Red LED| D11
+Sensor VCC| 5V
+Sensor GND| GND
 
 SN74LS47 Connections
 
@@ -84,67 +92,85 @@ D (Pin 6)| A4
 VCC (Pin 16)| 5V
 GND (Pin 8)| GND
 
-Working Procedure
-
-1. The system starts with an initial attendance count of zero.
-2. A student enters the predefined password using the 4×4 keypad.
-3. The Arduino Uno verifies the entered password.
-4. If the password is correct, the green LED indicates successful authorization.
-5. If the password is incorrect, the red LED indicates access denial.
-6. After successful authorization, the IR sensors detect entry or exit movement.
-7. The Arduino updates the attendance count according to the detected movement.
-8. The attendance value is converted into BCD format.
-9. The SN74LS47 decoder converts the BCD input into seven-segment signals.
-10. The current attendance count is displayed on the seven-segment display.
-
-Software and Technologies
+💻 Software and Technologies
 
 - Programming Language: C++
-- Development Environment: Arduino IDE
+- IDE: Arduino IDE
 - Microcontroller: Arduino Uno
 - Digital Electronics: BCD Decoder and Seven-Segment Display
-- Embedded System: Arduino-based sensor interfacing
+- Sensors: Infrared (IR) Sensors
 
-Testing and Results
+🧪 Testing and Results
 
-The project was tested to evaluate its main functionalities.
+The project was tested to evaluate its major functionalities.
 
-- Keypad password input was tested successfully.
-- Correct and incorrect password verification was tested.
-- Green and red LED indications were tested.
-- IR sensors successfully detected object movement.
-- Attendance updates were observed through the Arduino Serial Monitor.
-- The seven-segment display circuit was implemented, but its numerical output requires further optimization for consistent operation.
+Test Case| Result
+Keypad Input| Successful
+Password Verification| Successful
+LED Indication| Successful
+IR Sensor Detection| Successful
+Attendance Counting| Tested successfully through Serial Monitor
+Seven-Segment Display| Requires further optimization
 
-Future Improvements
+The keypad, authentication, LED indication, IR detection, and Arduino-based attendance update functions were tested successfully.
+
+The seven-segment display circuit was implemented, but consistent numerical output requires further improvement.
+
+🚀 Future Improvements
 
 - Improve seven-segment display reliability.
 - Enhance IR sensor detection accuracy.
 - Reduce accidental multiple counting.
-- Add individual student identification.
+- Introduce individual student identification.
 - Integrate a physical electronic door-lock mechanism.
-- Improve overall system reliability and performance.
+- Improve overall system performance and reliability.
 
-Project Documentation
+📂 Project Structure
 
-The complete project report is available in the "docs" folder.
+Smart-Student-Attendance-Counter/
+│
+├── README.md
+├── .gitignore
+│
+├── docs/
+│   └── DLD_project_report.pdf
+│
+├── firmware/
+│   └── [Arduino_Source_Code].ino
+│
+├── hardware/
+│   └── [Circuit_Diagram]
+│
+└── images/
+    ├── project-setup-1.jpg
+    └── project-setup-2.jpg
 
-Project Report: "docs/DLD_project_report.pdf"
+📄 Project Documentation
 
-Team Members
+The complete project report contains the system methodology, circuit architecture, hardware connections, implementation details, testing results, and conclusion.
+
+📘 Project Report: "View DLD Project Report" (docs/DLD_project_report.pdf)
+
+👥 Project Team
 
 Department of Computer Science and Engineering
 Bangladesh University of Business and Technology (BUBT)
 
-Name| Student ID
+Team Member| Student ID
 Biva Mondol| 20254103236
 Partho Das| 20254103237
 Jannatul Ferdaus Liya| 20254103241
 
-Academic Project
+🎓 Academic Context
 
-This project was developed as part of the Digital Logic Design (DLD) course to demonstrate practical applications of digital electronics, embedded systems, Arduino programming, and basic access control.
+This project was developed as part of the Digital Logic Design (DLD) course at BUBT.
+
+It demonstrates the practical integration of digital electronics, Arduino programming, sensor interfacing, and embedded system concepts.
 
 ---
 
-Developed with teamwork, learning, and practical implementation.
+<p align="center">
+  <b>Developed with teamwork, creativity, and practical learning.</b>
+  <br>
+  Bangladesh University of Business and Technology (BUBT)
+</p>
